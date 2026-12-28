@@ -29,7 +29,12 @@ def check(page):
                 page.locator('#lang-toggle').click()
             expect(page.locator('html')).to_have_attribute('lang', lang)
             expect(page.locator('.quick-links a').first).to_have_text('Home' if lang == 'en' else 'முகப்பு')
-            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), (w, lang)
+            if page.evaluate('document.documentElement.scrollWidth > innerWidth + 1'):
+                offenders = page.evaluate('''() => Array.from(document.querySelectorAll("body *"))
+                    .filter(el => el.getBoundingClientRect().right > innerWidth + 1)
+                    .map(el => [el.tagName, el.id, el.className, el.getBoundingClientRect().right])
+                    .slice(0, 10)''')
+                raise AssertionError((w, lang, 'horizontal overflow', offenders))
             if w <= 800:
                 expect(page.locator('.quick-links')).to_be_visible()
                 page.locator('#hamburger').click()
