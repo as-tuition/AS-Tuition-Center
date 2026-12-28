@@ -72,6 +72,13 @@ def check(page):
     expect(page.locator('#offline-notice')).to_be_hidden()
     expect(page.locator('#cache-updated')).to_be_visible(timeout=15000)
     # Intercept the external script so CI never sends analytics data.
+    # Exercise the buttons without navigating or publishing a review.
+    page.evaluate("""() => {
+        for (const a of document.querySelectorAll('[data-review-action]'))
+            a.addEventListener('click', event => event.preventDefault());
+    }""")
+    page.locator('[data-review-action="read"]').click()
+    assert page.evaluate("typeof window.dataLayer === 'undefined'")
     tags = []
     def intercept(route):
         tags.append(route.request.url)
@@ -89,6 +96,14 @@ def check(page):
         page.locator('#analytics-allow').click()
     assert tags == ['https://www.googletagmanager.com/gtag/js?id=G-V02V5W10PQ']
     assert page.evaluate("dataLayer.some(x => x[0] === 'config' && x[1] === 'G-V02V5W10PQ')")
+    page.evaluate("""() => {
+        for (const a of document.querySelectorAll('[data-review-action]'))
+            a.addEventListener('click', event => event.preventDefault());
+    }""")
+    for action in ('read', 'write'):
+        page.locator(f'[data-review-action="{action}"]').click()
+    assert page.evaluate("""dataLayer.filter(x => x[1] === 'google_review_click')
+        .map(x => x[2].review_action)""") == ['read', 'write']
     page.locator('#analytics-settings').click()
     with page.expect_navigation():
         page.locator('#analytics-decline').click()

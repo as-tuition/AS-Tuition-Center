@@ -256,3 +256,21 @@ html:lang(ta) .eyebrow {letter-spacing:normal}
 #analytics-choice button {height:auto;min-width:100px}
 #analytics-settings {border-radius:24px;padding:6px 16px;height:auto}
 #analytics-settings[hidden] {display:none}
+
+/* Keep the review QR separate from fee payment. */
+#google-reviews {
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  margin-bottom:var(--space);padding:clamp(20px,4vw,44px);
+  border:1px solid var(--line);border-radius:22px;background:var(--card)
+}
+#reviews-title {margin-bottom:12px}
+.review-score {display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:var(--ink)}
+.review-score strong {font:600 30px var(--display)}
+.review-score span {font-size:22px;letter-spacing:2px;color:#a46000}
+.dark-mode .review-score span {color:var(--gold)}
+#google-reviews figure {margin:0;flex:none;width:min(192px,100%);text-align:center;font-size:14px}
+#google-reviews img {width:100%;height:auto;border-radius:12px;margin-bottom:8px}
+@media(max-width:700px) {
+  #google-reviews {flex-direction:column}
+  #google-reviews .btn {width:100%}
+}

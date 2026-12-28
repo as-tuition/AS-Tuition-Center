@@ -1,13 +1,13 @@
 // Only cache public files belonging to this GitHub Pages project.
 const root = self.registration.scope;
 const prefix = 'as-tuition-center:public:';
-const version = prefix + 'v2';
+const version = prefix + 'v3';
 const home = new URL('index.html', root).href;
 const files = new Set([
   'index.html', 'style.css', 'script.js', 'offline.js', 'analytics.js', 'manifest.webmanifest',
   'icons/app-192.png', 'icons/app-512.png', 'icons/maskable-512.png',
   'public/logo-160.webp', 'images/classroom-480.webp', 'images/classroom-800.webp',
-  'images/classroom.webp', 'images/gpay.png'
+  'images/classroom.webp', 'images/gpay.png', 'images/google-review.png'
 ].map(path => new URL(path, root).href));
 
 async function refresh() {
