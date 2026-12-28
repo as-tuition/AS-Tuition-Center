@@ -12,6 +12,16 @@ def check(page):
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.set_default_timeout(10000)
+    page.add_init_script("""(() => {
+        window.metrics = {lcp: 0, layoutShiftTotal: 0};
+        new PerformanceObserver(list => {
+            for (const entry of list.getEntries()) metrics.lcp = entry.startTime;
+        }).observe({type: 'largest-contentful-paint', buffered: true});
+        new PerformanceObserver(list => {
+            for (const entry of list.getEntries())
+                if (!entry.hadRecentInput) metrics.layoutShiftTotal += entry.value;
+        }).observe({type: 'layout-shift', buffered: true});
+    })()""")
     page.goto(url)
     expect(page.locator('#cache-ready')).to_be_visible(timeout=20000)
     page.wait_for_function('!!navigator.serviceWorker.controller')
@@ -21,6 +31,11 @@ def check(page):
     assert manifest['url'] == url + 'manifest.webmanifest', manifest.get('errors')
     assert not any(e['critical'] for e in manifest['errors']), manifest['errors']
 
+    size = sum(Path(f).stat().st_size for f in (
+        'index.html','style.css','features.css','practice.js','features.js','script.js','analytics.js','offline.js'))
+    print('Local Chrome performance (ms), source bytes:', page.evaluate(
+        "({...metrics, load: performance.getEntriesByType('navigation')[0].loadEventEnd})"), size)
+    assert size < 140 * 1024, 'Review growth of initial HTML, scripts and styles'
     for w, h in [(320, 568), (393, 852), (667, 375), (768, 1024), (1366, 768)]:
         page.set_viewport_size({'width': w, 'height': h})
         for lang in ['en', 'ta']:
@@ -68,6 +83,45 @@ def check(page):
     expect(page.locator('#payment-notice')).to_be_visible()
     page.locator('.qr-wrapper img').scroll_into_view_if_needed()
     page.wait_for_function("Array.from(document.images).every(i => i.complete && i.naturalWidth > 0)")
+    assert page.evaluate("""async () => {
+        if (lessons.length !== 9) return false;
+        for (const item of lessons) {
+            if (item.questions.length !== 3 || item.questions.some(q => !q.options[q.answer])) return false;
+            const response = await fetch(item.file);
+            if (!response.ok || !(await response.text()).startsWith('%PDF')) return false;
+        }
+        return true;
+    }""")
+    page.locator('#level').select_option(index=1)
+    page.locator('#subjects button').nth(1).click()
+    expect(page.locator('#sheet')).to_have_attribute('href','study/science-9-10.pdf')
+    page.locator('#start').click()
+    for i in range(3):
+        answer = page.evaluate(f'lessons[4].questions[{i}].answer')
+        page.locator('#quiz button').nth(answer).click()
+        expect(page.locator('#quiz p')).to_be_visible()
+        page.locator('#quiz .btn').click()
+    expect(page.locator('#quiz')).to_contain_text('3 / 3')
+    page.locator('#timed').check()
+    page.locator('#start').click()
+    expect(page.locator('#clock')).not_to_be_empty()
+    page.locator('#level').select_option(index=0)
+    expect(page.locator('#clock')).to_be_empty()
+    page.locator('.ask').last.click()
+    page.locator('#parent').fill('TestParent')
+    page.locator('#grade').select_option('9')
+    page.locator('#notes').fill('A & B?')
+    expect(page.locator('#preview')).to_contain_text('சங்கீதா')
+    page.evaluate('window.open = link => { window.testLink = link; }')
+    page.locator('#send').click()
+    assert page.evaluate("""() => {
+        const target = new URL(window.testLink);
+        return target.origin + target.pathname === 'https://wa.me/919524863508'
+          && target.searchParams.get('text') === document.getElementById('preview').textContent
+          && !JSON.stringify(localStorage).includes('TestParent');
+    }""")
+    page.locator('#clear').click()
+    expect(page.locator('#preview')).not_to_contain_text('TestParent')
     page.context.set_offline(False)
     expect(page.locator('#offline-notice')).to_be_hidden()
     expect(page.locator('#cache-updated')).to_be_visible(timeout=15000)
@@ -116,9 +170,9 @@ def check(page):
 with TemporaryDirectory() as tmp, sync_playwright() as pw:
     root = Path(tmp, 'AS-Tuition-Center')
     root.mkdir()
-    for path in ('index.html', 'style.css', 'script.js', 'offline.js', 'analytics.js', 'sw.js', 'manifest.webmanifest'):
+    for path in ('index.html', 'features.js', 'features.css', 'practice.js', 'style.css', 'script.js', 'offline.js', 'analytics.js', 'sw.js', 'manifest.webmanifest'):
         copy2(path, root)
-    for path in ('icons', 'images', 'public'):
+    for path in ('icons', 'images', 'public', 'study'):
         copytree(path, root / path)
     handler = partial(SimpleHTTPRequestHandler, directory=tmp)
     with ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
