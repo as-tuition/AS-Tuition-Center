@@ -71,6 +71,29 @@ def check(page):
     page.context.set_offline(False)
     expect(page.locator('#offline-notice')).to_be_hidden()
     expect(page.locator('#cache-updated')).to_be_visible(timeout=15000)
+    # Intercept the external script so CI never sends analytics data.
+    tags = []
+    def intercept(route):
+        tags.append(route.request.url)
+        route.fulfill(status=200, content_type='application/javascript', body='/* test */')
+
+    page.route('https://www.googletagmanager.com/**', intercept)
+    tag = page.locator('script[src*="googletagmanager.com"]')
+    expect(tag).to_have_count(0)
+    page.locator('#analytics-decline').click()
+    page.reload()
+    expect(page.locator('#analytics-choice')).to_be_hidden()
+    expect(tag).to_have_count(0)
+    page.locator('#analytics-settings').click()
+    with page.expect_response('https://www.googletagmanager.com/**'):
+        page.locator('#analytics-allow').click()
+    assert tags == ['https://www.googletagmanager.com/gtag/js?id=G-V02V5W10PQ']
+    assert page.evaluate("dataLayer.some(x => x[0] === 'config' && x[1] === 'G-V02V5W10PQ')")
+    page.locator('#analytics-settings').click()
+    with page.expect_navigation():
+        page.locator('#analytics-decline').click()
+    expect(tag).to_have_count(0)
+    assert len(tags) == 1
     assert not errors, errors
     print('PASS browser checks')
 
@@ -78,7 +101,7 @@ def check(page):
 with TemporaryDirectory() as tmp, sync_playwright() as pw:
     root = Path(tmp, 'AS-Tuition-Center')
     root.mkdir()
-    for path in ('index.html', 'style.css', 'script.js', 'offline.js', 'sw.js', 'manifest.webmanifest'):
+    for path in ('index.html', 'style.css', 'script.js', 'offline.js', 'analytics.js', 'sw.js', 'manifest.webmanifest'):
         copy2(path, root)
     for path in ('icons', 'images', 'public'):
         copytree(path, root / path)

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="google-site-verification" content="1tnRW6zBWPZMbFDWBf8wIhryT9ifni3-27xSL7hD9oM" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; frame-src https://www.youtube.com https://www.google.com; worker-src 'self'; connect-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com; manifest-src 'self'; frame-src https://www.youtube.com https://www.google.com; worker-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>A.S Tuition Center in Madathukulam | LKG to Class 12</title>
   <meta name="description" content="Explore State Board and CBSE tuition in Vedapatti, Madathukulam. Meet our teachers, see subjects from LKG to Class 12 and enquire about admission.">
@@ -49,6 +49,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
   <script src="offline.js" defer></script>
+  <script src="analytics.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#home"><span data-en="Skip to content" data-ta="உள்ளடக்கத்திற்குச் செல்ல">Skip to content</span></a>
@@ -102,6 +103,13 @@
       <a href="#results"><b>100%</b><span data-en="Pass rate · 2025–26" data-ta="தேர்ச்சி · 2025–26">Pass rate · 2025–26</span></a>
       <a href="#video"><b data-en="Daily videos" data-ta="தினசரி வீடியோக்கள்">Daily videos</b><span data-en="Watch a lesson" data-ta="பாடத்தைக் காண்க">Watch a lesson</span></a>
     </aside>
+    <div id="analytics-choice" hidden role="group" aria-labelledby="analytics-info">
+      <p id="analytics-info" data-en="May we use Google Analytics cookies to measure visits? You can change your choice in the footer. The site works either way." data-ta="வருகைகளைக் கணக்கிட Google Analytics குக்கீகளைப் பயன்படுத்தலாமா? பக்கத்தின் கீழே உங்கள் விருப்பத்தை மாற்றலாம். மறுத்தாலும் தளம் இயங்கும்.">May we use Google Analytics cookies to measure visits? You can change your choice in the footer. The site works either way.</p>
+      <div class="actions">
+        <button class="btn outline" type="button" id="analytics-allow" data-en="Allow" data-ta="அனுமதி">Allow</button>
+        <button class="btn outline" type="button" id="analytics-decline" data-en="Decline" data-ta="வேண்டாம்">Decline</button>
+      </div>
+    </div>
     <div class="install-panel" id="install-panel" hidden>
       <span data-en="Open A.S Tuition Center from your home screen." data-ta="உங்கள் முகப்புத் திரையிலிருந்து ஏ.எஸ் ட்யூஷன் சென்டரைத் திறக்கலாம்.">Open A.S Tuition Center from your home screen.</span>
       <button class="btn" type="button" id="install-app" data-en="Install app" data-ta="செயலியை நிறுவு">Install app</button>
@@ -302,6 +310,7 @@
   <footer><div class="wrap">
     <p>© <span id="year"></span> <span data-en="A.S Tuition Center" data-ta="ஏ.எஸ் ட்யூஷன் சென்டர்">A.S Tuition Center</span></p>
     <a href="#home"><span data-en="Back to top" data-ta="மேலே செல்ல">Back to top</span> ↑</a>
+    <button type="button" id="analytics-settings" hidden aria-controls="analytics-choice" data-en="Cookie settings" data-ta="குக்கீ அமைப்புகள்">Cookie settings</button>
     <div id="cache-status" role="status">
       <span id="cache-ready" hidden data-en="Available offline on this device" data-ta="இந்தச் சாதனத்தில் இணையம் இல்லாமலும் பார்க்கலாம்">Available offline on this device</span>
       <span id="cache-updated" hidden data-en="Saved copy updated. Reload for the latest details." data-ta="சேமித்த நகல் புதுப்பிக்கப்பட்டது. புதிய விவரங்களுக்குப் பக்கத்தை மீண்டும் திறக்கவும்.">Saved copy updated. Reload for the latest details.</span>
