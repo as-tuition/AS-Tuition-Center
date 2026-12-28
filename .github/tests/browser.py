@@ -12,7 +12,7 @@ def check(page):
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.set_default_timeout(10000)
-    page.add_init_script("""() => {
+    page.add_init_script("""(() => {
         window.metrics = {lcp: 0, layoutShiftTotal: 0};
         new PerformanceObserver(list => {
             for (const entry of list.getEntries()) metrics.lcp = entry.startTime;
@@ -21,7 +21,7 @@ def check(page):
             for (const entry of list.getEntries())
                 if (!entry.hadRecentInput) metrics.layoutShiftTotal += entry.value;
         }).observe({type: 'layout-shift', buffered: true});
-    }""")
+    })()""")
     page.goto(url)
     expect(page.locator('#cache-ready')).to_be_visible(timeout=20000)
     page.wait_for_function('!!navigator.serviceWorker.controller')
