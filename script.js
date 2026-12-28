@@ -21,8 +21,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const translatables = document.querySelectorAll('[data-en]');
   let currentLang = readPref('lang') === 'ta' ? 'ta' : 'en';
 
+  const nav = document.querySelector('header nav');
+  const dock = document.querySelector('.quick-links');
+
   function applyLanguage() {
     document.documentElement.lang = currentLang;
+    nav.setAttribute('aria-label', currentLang === 'ta' ? 'முதன்மை மெனு' : 'Main menu');
+    dock.setAttribute('aria-label', currentLang === 'ta' ? 'விரைவு இணைப்புகள்' : 'Quick links');
     document.getElementById('dark-mode-toggle').setAttribute('aria-label',
       currentLang === 'ta' ? 'இருண்ட தோற்றம்' : 'Dark mode');
     if (langToggle) {
@@ -54,17 +59,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const darkToggle = document.getElementById('dark-mode-toggle');
 
-  // Apply saved preference
-  if (readPref('theme') === 'dark') {
-    document.body.classList.add('dark-mode');
-    darkToggle.setAttribute('aria-pressed', 'true');
+  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+  let preference = readPref('theme');
+  function applyTheme() {
+    const dark = preference === 'dark' || (preference !== 'light' && systemTheme.matches);
+    document.body.classList.toggle('dark-mode', dark);
+    darkToggle.setAttribute('aria-pressed', String(dark));
   }
-
-  darkToggle?.addEventListener('click', () => {
-    document.body.classList.toggle('dark-mode');
-    const isDark = document.body.classList.contains('dark-mode');
-    savePref('theme', isDark ? 'dark' : 'light');
-    darkToggle.setAttribute('aria-pressed', String(isDark));
+  applyTheme();
+  systemTheme.addEventListener('change', applyTheme);
+  darkToggle.addEventListener('click', () => {
+    preference = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+    savePref('theme', preference);
+    applyTheme();
   });
 
   // =========================================
@@ -74,7 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const hamburger = document.getElementById('hamburger');
   const navMenu   = document.getElementById('nav-menu');
 
-  const nav = document.querySelector('nav');
+  const header = document.querySelector('header');
   const mobile = matchMedia('(max-width: 1080px)');
   const compactTamil = matchMedia('(max-width: 1400px)');
   function setMenu(open) {
@@ -86,11 +93,18 @@ document.addEventListener('DOMContentLoaded', () => {
     hamburger.textContent = open ? '✕' : '☰';
   }
   function measureNav() {
-    document.documentElement.style.setProperty('--nav-height', nav.offsetHeight + 'px');
+    document.documentElement.style.setProperty('--nav-height', header.offsetHeight + 'px');
+    document.documentElement.style.setProperty('--dock-height', dock.offsetHeight + 'px');
   }
   setMenu(false);
   measureNav();
-  if (window.ResizeObserver) new ResizeObserver(measureNav).observe(nav);
+  if (window.ResizeObserver) {
+    const observer = new ResizeObserver(measureNav);
+    observer.observe(header);
+    observer.observe(dock);
+  } else {
+    window.addEventListener('resize', measureNav);
+  }
   hamburger.addEventListener('click', () => setMenu(!navMenu.classList.contains('open')));
   langToggle.addEventListener('click', () => { setMenu(false); measureNav(); });
   mobile.addEventListener('change', () => setMenu(false));
