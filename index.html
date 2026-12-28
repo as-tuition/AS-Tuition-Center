@@ -50,9 +50,10 @@
 
   <!-- NAVIGATION -->
   <nav>
-    <button id="hamburger" aria-label="Open Menu" aria-expanded="false">☰</button>
+    <button id="hamburger" aria-controls="nav-menu" aria-label="Open Menu" aria-expanded="false">☰</button>
     <ul id="nav-menu">
       <li><a href="#home"    data-en="Home"    data-ta="முகப்பு">Home</a></li>
+      <li><a href="#admission-form" data-en="Admission" data-ta="சேர்க்கை">Admission</a></li>
       <li><a href="#about"   data-en="About"   data-ta="எங்களைப் பற்றி">About</a></li>
       <li><a href="#staff"   data-en="Staff"   data-ta="ஆசிரியர்கள்">Staff</a></li>
       <li><a href="#results" data-en="Results" data-ta="முடிவுகள்">Results</a></li>
@@ -107,29 +108,18 @@
     <!-- NEW ARAVINDH CARD -->
     <div class="staff-member">
 
-      <img src="public/aravindh.jpg"
-           alt="Mr Aravindh"
-           loading="lazy">
+      <span class="staff-initial" aria-hidden="true">A</span>
 
       <h3>Mr. Aravindh.M, M.E</h3>
 
-      <p class="staff-role">
-        Founder & Senior Teacher
-      </p>
+      <p class="staff-role" data-en="Founder &amp; Senior Teacher" data-ta="நிறுவனர் மற்றும் மூத்த ஆசிரியர்">Founder & Senior Teacher</p>
 
-      <p class="staff-description">
-        Engineering Graduate with expertise in
-        Mathematics, Physics, Computer Science
-        and Concept-Based Teaching Methods.
-        Dedicated to helping students improve
-        academic performance with individual
-        attention and practical learning.
-      </p>
+      <p class="staff-description" data-en="Engineering Graduate with expertise in Mathematics, Physics, Computer Science and Concept-Based Teaching Methods. Dedicated to helping students improve academic performance with individual attention and practical learning." data-ta="கணிதம், இயற்பியல் மற்றும் கணினி அறிவியலில் நிபுணத்துவம் பெற்ற பொறியியல் பட்டதாரி. அடிப்படைக் கருத்துகளைச் செய்முறையில் விளக்கி, ஒவ்வொரு மாணவருக்கும் தனிக் கவனம் அளிக்கிறார்.">Engineering Graduate with expertise in Mathematics, Physics, Computer Science and Concept-Based Teaching Methods. Dedicated to helping students improve academic performance with individual attention and practical learning.</p>
 
       <div class="staff-tags">
-        <span>Mathematics</span>
-        <span>Physics</span>
-        <span>Computer Science</span>
+        <span data-en="Mathematics" data-ta="கணிதம்">Mathematics</span>
+        <span data-en="Physics" data-ta="இயற்பியல்">Physics</span>
+        <span data-en="Computer Science" data-ta="கணினி அறிவியல்">Computer Science</span>
       </div>
 
     </div>
@@ -137,28 +127,18 @@
     <!-- NEW SANGEETHA CARD -->
     <div class="staff-member">
 
-      <img src="public/sangeetha.jpg"
-           alt="Mrs Sangeetha"
-           loading="lazy">
+      <span class="staff-initial" aria-hidden="true">S</span>
 
       <h3>Mrs. Sangeetha.A, M.Sc</h3>
 
-      <p class="staff-role">
-        Maths & English Teacher
-      </p>
+      <p class="staff-role" data-en="Maths &amp; English Teacher" data-ta="கணிதம் மற்றும் ஆங்கில ஆசிரியர்">Maths & English Teacher</p>
 
-      <p class="staff-description">
-        Experienced educator specialized in
-        Mathematics and English communication.
-        Focused on improving student confidence,
-        spoken English skills, and exam preparation
-        through simple and effective teaching methods.
-      </p>
+      <p class="staff-description" data-en="Experienced educator specialized in Mathematics and English communication. Focused on improving student confidence, spoken English skills, and exam preparation through simple and effective teaching methods." data-ta="கணிதம் மற்றும் ஆங்கிலத் தொடர்புத் திறனைக் கற்பிப்பதில் அனுபவம் பெற்றவர். எளிய பயிற்சிகள் மூலம் மாணவர்களின் தன்னம்பிக்கை, ஆங்கிலப் பேச்சுத் திறன் மற்றும் தேர்வுக்கான தயாரிப்பை மேம்படுத்துகிறார்.">Experienced educator specialized in Mathematics and English communication. Focused on improving student confidence, spoken English skills, and exam preparation through simple and effective teaching methods.</p>
 
       <div class="staff-tags">
-        <span>Mathematics</span>
-        <span>English</span>
-        <span>Spoken English</span>
+        <span data-en="Mathematics" data-ta="கணிதம்">Mathematics</span>
+        <span data-en="English" data-ta="ஆங்கிலம்">English</span>
+        <span data-en="Spoken English" data-ta="ஆங்கிலப் பேச்சுப் பயிற்சி">Spoken English</span>
       </div>
 
     </div>
@@ -188,9 +168,7 @@
   </h2>
 
   <!-- PASS BADGE -->
-  <div class="pass-badge">
-    100% தேர்ச்சி
-  </div>
+  <div class="pass-badge" data-en="100% pass rate" data-ta="100% தேர்ச்சி">100% pass rate</div>
 
   <!-- RESULT CARDS -->
   <div class="results-grid">
@@ -206,18 +184,18 @@
 
       </span>
 
-      <h3>12ஆம் வகுப்பு</h3>
+      <h3 data-en="Class 12" data-ta="12ஆம் வகுப்பு">Class 12</h3>
 
       <h1>498 / 600</h1>
 
       <ul>
 
-        <li>தமிழ் - 92</li>
-        <li>ஆங்கிலம் - 84</li>
-        <li>இயற்பியல் - 76</li>
-        <li>வேதியியல் - 84</li>
-        <li>உயிரியல் - 86</li>
-        <li>கணிதம் - 76</li>
+        <li data-en="Tamil - 92" data-ta="தமிழ் - 92">Tamil - 92</li>
+        <li data-en="English - 84" data-ta="ஆங்கிலம் - 84">English - 84</li>
+        <li data-en="Physics - 76" data-ta="இயற்பியல் - 76">Physics - 76</li>
+        <li data-en="Chemistry - 84" data-ta="வேதியியல் - 84">Chemistry - 84</li>
+        <li data-en="Biology - 86" data-ta="உயிரியல் - 86">Biology - 86</li>
+        <li data-en="Mathematics - 76" data-ta="கணிதம் - 76">Mathematics - 76</li>
 
       </ul>
 
@@ -234,17 +212,17 @@
 
       </span>
 
-      <h3>10ஆம் வகுப்பு</h3>
+      <h3 data-en="Class 10" data-ta="10ஆம் வகுப்பு">Class 10</h3>
 
       <h1>480 / 500</h1>
 
       <ul>
 
-        <li>தமிழ் - 96</li>
-        <li>ஆங்கிலம் - 95</li>
-        <li>கணிதம் - 95</li>
-        <li>அறிவியல் - 100</li>
-        <li>ச.அறிவியல் - 94</li>
+        <li data-en="Tamil - 96" data-ta="தமிழ் - 96">Tamil - 96</li>
+        <li data-en="English - 95" data-ta="ஆங்கிலம் - 95">English - 95</li>
+        <li data-en="Mathematics - 95" data-ta="கணிதம் - 95">Mathematics - 95</li>
+        <li data-en="Science - 100" data-ta="அறிவியல் - 100">Science - 100</li>
+        <li data-en="Social Science - 94" data-ta="ச.அறிவியல் - 94">Social Science - 94</li>
 
       </ul>
 

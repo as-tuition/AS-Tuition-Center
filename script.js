@@ -22,12 +22,20 @@ document.addEventListener('DOMContentLoaded', () => {
   // LANGUAGE TOGGLE
   // =========================================
 
+  function readPref(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+  function savePref(key, value) {
+    try { localStorage.setItem(key, value); } catch { /* Session-only preference */ }
+  }
   const langToggle = document.getElementById('lang-toggle');
   const translatables = document.querySelectorAll('[data-en]');
-  let currentLang = localStorage.getItem('lang') || 'en';
+  let currentLang = readPref('lang') === 'ta' ? 'ta' : 'en';
 
   function applyLanguage() {
+    document.documentElement.lang = currentLang;
     if (langToggle) {
+      langToggle.setAttribute('aria-label', currentLang === 'ta' ? 'Switch to English' : 'தமிழுக்கு மாற்றவும்');
       langToggle.textContent = currentLang === 'en' ? 'தமிழ்' : 'English';
     }
 
@@ -45,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   langToggle?.addEventListener('click', () => {
     currentLang = currentLang === 'en' ? 'ta' : 'en';
-    localStorage.setItem('lang', currentLang);
+    savePref('lang', currentLang);
     applyLanguage();
   });
 
@@ -56,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const darkToggle = document.getElementById('dark-mode-toggle');
 
   // Apply saved preference
-  if (localStorage.getItem('theme') === 'dark') {
+  if (readPref('theme') === 'dark') {
     document.body.classList.add('dark-mode');
     if (darkToggle) darkToggle.textContent = '☀️';
   }
@@ -64,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
   darkToggle?.addEventListener('click', () => {
     document.body.classList.toggle('dark-mode');
     const isDark = document.body.classList.contains('dark-mode');
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    savePref('theme', isDark ? 'dark' : 'light');
     darkToggle.textContent = isDark ? '☀️' : '🌙';
   });
 
@@ -75,48 +83,33 @@ document.addEventListener('DOMContentLoaded', () => {
   const hamburger = document.getElementById('hamburger');
   const navMenu   = document.getElementById('nav-menu');
 
-  function closeMenu() {
-    navMenu?.classList.remove('open');
-    if (hamburger) {
-      hamburger.setAttribute('aria-expanded', 'false');
-      hamburger.textContent = '☰';
-    }
+  const nav = document.querySelector('nav');
+  const mobile = matchMedia('(max-width: 768px)');
+  function setMenu(open) {
+    navMenu.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+    hamburger.setAttribute('aria-label', currentLang === 'ta'
+      ? (open ? 'மெனுவை மூடு' : 'மெனுவைத் திற')
+      : (open ? 'Close menu' : 'Open menu'));
+    hamburger.textContent = open ? '✕' : '☰';
   }
-
-  hamburger?.addEventListener('click', () => {
-    const isOpen = navMenu.classList.toggle('open');
-    hamburger.setAttribute('aria-expanded', String(isOpen));
-    hamburger.textContent = isOpen ? '✕' : '☰';
+  function measureNav() {
+    document.documentElement.style.setProperty('--nav-height', nav.offsetHeight + 'px');
+  }
+  setMenu(false);
+  measureNav();
+  if (window.ResizeObserver) new ResizeObserver(measureNav).observe(nav);
+  hamburger.addEventListener('click', () => setMenu(!navMenu.classList.contains('open')));
+  langToggle.addEventListener('click', () => { setMenu(false); measureNav(); });
+  mobile.addEventListener('change', () => setMenu(false));
+  navMenu.addEventListener('click', () => setMenu(false));
+  document.addEventListener('click', event => {
+    if (!nav.contains(event.target)) setMenu(false);
   });
-
-  // =========================================
-  // NAV LINKS — smooth scroll + close menu
-  // (single listener handles both)
-  // =========================================
-
-  navMenu?.querySelectorAll('a[href^="#"]').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      closeMenu();
-      const target = document.querySelector(link.getAttribute('href'));
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && navMenu.classList.contains('open')) {
+      setMenu(false);
+      hamburger.focus();
+    }
   });
-
-  // =========================================
-  // BUTTON PRESS EFFECT
-  // (skip lang-toggle and dark-mode-toggle
-  //  to avoid jitter with their own transitions)
-  // =========================================
-
-  document.querySelectorAll('button').forEach((btn) => {
-    if (btn.id === 'lang-toggle' || btn.id === 'dark-mode-toggle') return;
-    btn.addEventListener('click', () => {
-      btn.style.transform = 'scale(0.95)';
-      setTimeout(() => { btn.style.transform = ''; }, 150);
-    });
-  });
-
 });

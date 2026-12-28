@@ -350,7 +350,7 @@ button:active {
 
 .staff-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 30px;
   margin-top: 30px;
 }
@@ -368,11 +368,15 @@ button:active {
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
 }
 
-.staff-member img {
+.staff-initial {
+  display: inline-grid;
+  place-items: center;
+  color: white;
+  font: bold 4rem sans-serif;
+  background: linear-gradient(140deg, var(--blue-dark), var(--blue-main));
   width: 170px;
   height: 170px;
   border-radius: 50%;
-  object-fit: cover;
   margin-bottom: 20px;
   border: 5px solid var(--blue-main);
 }
@@ -512,7 +516,7 @@ body.dark-mode .topper-name{
 }
 .results-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 35px;
   margin-top: 30px;
 }
@@ -822,4 +826,38 @@ footer {
     font-size: 1.8rem;
     width: 200px;
   }
+}
+
+html { scroll-padding-top: calc(var(--nav-height, 64px) + 10px); }
+section, .header-content { overflow-wrap: anywhere; min-width: 0; }
+.header-content, .hero-buttons a, .staff-tags span, .qr-code img { max-width: 100%; }
+:focus-visible { outline: 3px solid #ffba18; outline-offset: -3px; }
+#whatsapp-button { background: #087744; }
+.call-button { background: #087744; }
+@media (max-width: 768px) {
+  #hamburger { border-radius: 0; min-height: 56px; }
+  #nav-menu.open {
+    position: absolute;
+    top: 100%;
+    background: inherit;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    max-height: calc(100vh - 68px);
+    max-height: calc(100dvh - 68px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  #nav-menu li { flex-shrink: 0; }
+  #nav-menu a { padding-block: 11px; }
+  .hero h2 { font-size: clamp(1.45rem, 6.7vw, 2rem); }
+  .result-card, .staff-member { padding: 22px 12px; }
+  .result-card h1 { font-size: clamp(1.9rem, 9vw, 2.8rem); }
+  .hero-buttons a, .contact-buttons a { width: 100%; }
+  .hero-buttons button, .contact-buttons button { padding-inline: 12px; }
+  section img { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body { animation: none; }
+  * { transition: none !important; }
 }
