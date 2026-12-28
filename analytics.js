@@ -11,12 +11,20 @@
   let started = false;
   try { choice = localStorage.getItem(key); } catch { /* Keep the choice in memory. */ }
 
+  function gtag() { window.dataLayer.push(arguments); }
+
+  document.querySelectorAll('[data-review-action]').forEach(link => {
+    link.addEventListener('click', () => {
+      if (!started || choice !== 'allow' || !navigator.onLine) return;
+      gtag('event', 'google_review_click', {review_action: link.dataset.reviewAction});
+    });
+  });
+
   function start() {
     if (started || choice !== 'allow' || !navigator.onLine) return;
     started = true;
     window['ga-disable-' + id] = false;
     window.dataLayer = window.dataLayer || [];
-    function gtag() { window.dataLayer.push(arguments); }
     gtag('consent', 'default', {
       analytics_storage: 'granted', ad_storage: 'denied',
       ad_user_data: 'denied', ad_personalization: 'denied'
