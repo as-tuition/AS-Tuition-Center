@@ -110,4 +110,16 @@ document.addEventListener('DOMContentLoaded', () => {
       hamburger.focus();
     }
   });
+
+  // Keep third-party frames inert until requested. Direct links work without JS.
+  document.querySelectorAll('.load-embed').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const frame = link.nextElementSibling?.content?.querySelector('iframe');
+      if (!frame) return;
+      event.preventDefault();
+      link.replaceWith(frame);
+      frame.focus();
+    });
+  });
 });
