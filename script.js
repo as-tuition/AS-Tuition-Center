@@ -1,14 +1,3 @@
-/* =========================================================
-   A.S Tuition Center — FINAL PRODUCTION JS
-   Features:
-   - Footer year (once, here only)
-   - Language toggle with localStorage
-   - Dark mode toggle with localStorage
-   - Hamburger menu (mobile)
-   - Smooth scroll (merged with hamburger close)
-   - Button press effect
-========================================================= */
-
 document.addEventListener('DOMContentLoaded', () => {
 
   // =========================================
@@ -34,6 +23,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function applyLanguage() {
     document.documentElement.lang = currentLang;
+    document.getElementById('dark-mode-toggle').setAttribute('aria-label',
+      currentLang === 'ta' ? 'இருண்ட தோற்றம்' : 'Dark mode');
     if (langToggle) {
       langToggle.setAttribute('aria-label', currentLang === 'ta' ? 'Switch to English' : 'தமிழுக்கு மாற்றவும்');
       langToggle.textContent = currentLang === 'en' ? 'தமிழ்' : 'English';
@@ -66,14 +57,14 @@ document.addEventListener('DOMContentLoaded', () => {
   // Apply saved preference
   if (readPref('theme') === 'dark') {
     document.body.classList.add('dark-mode');
-    if (darkToggle) darkToggle.textContent = '☀️';
+    darkToggle.setAttribute('aria-pressed', 'true');
   }
 
   darkToggle?.addEventListener('click', () => {
     document.body.classList.toggle('dark-mode');
     const isDark = document.body.classList.contains('dark-mode');
     savePref('theme', isDark ? 'dark' : 'light');
-    darkToggle.textContent = isDark ? '☀️' : '🌙';
+    darkToggle.setAttribute('aria-pressed', String(isDark));
   });
 
   // =========================================
@@ -84,7 +75,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const navMenu   = document.getElementById('nav-menu');
 
   const nav = document.querySelector('nav');
-  const mobile = matchMedia('(max-width: 768px)');
+  const mobile = matchMedia('(max-width: 1080px)');
+  const compactTamil = matchMedia('(max-width: 1400px)');
   function setMenu(open) {
     navMenu.classList.toggle('open', open);
     hamburger.setAttribute('aria-expanded', String(open));
@@ -102,7 +94,13 @@ document.addEventListener('DOMContentLoaded', () => {
   hamburger.addEventListener('click', () => setMenu(!navMenu.classList.contains('open')));
   langToggle.addEventListener('click', () => { setMenu(false); measureNav(); });
   mobile.addEventListener('change', () => setMenu(false));
-  navMenu.addEventListener('click', () => setMenu(false));
+  compactTamil.addEventListener('change', () => setMenu(false));
+  nav.addEventListener('click', event => {
+    if (event.target.closest('a')) setMenu(false);
+  });
+  nav.addEventListener('focusout', event => {
+    if (event.relatedTarget && !nav.contains(event.relatedTarget)) setMenu(false);
+  });
   document.addEventListener('click', event => {
     if (!nav.contains(event.target)) setMenu(false);
   });
