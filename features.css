@@ -38,3 +38,8 @@ main :focus-visible {outline:3px solid var(--accent);outline-offset:4px}
   #subjects button {padding:12px 16px}
   .tools .actions>* {max-width:100%}
 }
+
+#resources details {margin:12px 0;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:0 18px}
+#resources summary {color:var(--accent);font-size:1.1em}
+#resources details[open] {padding-bottom:18px}
+.drive-list iframe {margin-top:14px;background:white;width:100%;height:clamp(250px,52vh,520px);border-radius:10px}

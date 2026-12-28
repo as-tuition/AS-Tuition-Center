@@ -122,9 +122,29 @@ def check(page):
     }""")
     page.locator('#clear').click()
     expect(page.locator('#preview')).not_to_contain_text('TestParent')
+    expect(page.locator('#drive-offline')).to_be_visible()
+    page.locator('#resources summary').first.click()
+    expect(page.locator('#resources iframe')).to_have_count(0)
+    page.locator('#resources summary').first.click()
     page.context.set_offline(False)
     expect(page.locator('#offline-notice')).to_be_hidden()
     expect(page.locator('#cache-updated')).to_be_visible(timeout=15000)
+    expect(page.locator('#drive-offline')).to_be_hidden()
+    # Use a local fixture for the third-party view. Never hit a real Drive account.
+    page.route('https://drive.google.com/**', lambda route: route.fulfill(
+        status=200, content_type='text/html', body='<p>Folder loaded</p>'))
+    panels = page.locator('#resources details')
+    expect(panels).to_have_count(3)
+    for i, folder in enumerate(['1wm9iASrxrYTCpHPCZ0CRNLnMghWo4n8C', '1f83Bqiiv6iGNNIgCcjWeyCTBDrVO26FG', '1ZSIdrpxmzQXd5GhGGr7rJRwDOxpMtCCY']):
+        panel = panels.nth(i)
+        expect(panel.locator('a')).to_have_attribute('href', 'https://drive.google.com/drive/folders/' + folder)
+        for _ in range(2):
+            panel.locator('summary').click()
+            expect(panel.locator('iframe')).to_have_attribute('src',
+                'https://drive.google.com/embeddedfolderview?id=' + folder + '#list')
+            expect(panel.frame_locator('iframe').get_by_text('Folder loaded')).to_be_visible()
+            panel.locator('summary').click()
+            expect(panel.locator('iframe')).to_have_count(0)
     # Intercept the external script so CI never sends analytics data.
     # Exercise the buttons without navigating or publishing a review.
     page.evaluate("""() => {
