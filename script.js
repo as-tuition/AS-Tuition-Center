@@ -137,3 +137,38 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
+// This script is deferred, so both elements exist before install events arrive.
+(() => {
+  const panel = document.getElementById('install-panel');
+  const button = document.getElementById('install-app');
+  const standalone = matchMedia('(display-mode: standalone)');
+  let pending;
+
+  function clearInstall() {
+    pending = null;
+    panel.hidden = true;
+  }
+
+  window.addEventListener('beforeinstallprompt', event => {
+    if (standalone.matches || typeof event.prompt !== 'function') return;
+    event.preventDefault();
+    pending = event;
+    panel.hidden = false;
+  });
+  button.addEventListener('click', async () => {
+    if (!pending) return;
+    const request = pending;
+    clearInstall();
+    try {
+      await request.prompt();
+    } catch {
+      // A stale prompt cannot be retried. Browser menu installation stays available.
+      console.warn('Install prompt unavailable. Use the browser menu to install.');
+    }
+  });
+  window.addEventListener('appinstalled', clearInstall);
+  standalone.addEventListener('change', () => {
+    if (standalone.matches) clearInstall();
+  });
+})();

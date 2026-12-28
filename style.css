@@ -224,3 +224,15 @@ html:lang(ta) .eyebrow {letter-spacing:normal}
   .controls {gap:2px}
   .quick-links a {font-size:10px}
 }
+
+.install-panel:not([hidden]) {
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:var(--tint);margin-top:20px;padding:18px 22px;border-radius:18px;
+}
+#install-app {flex:none;height:auto}
+@media(max-width:560px) {
+  .install-panel:not([hidden]) {flex-direction:column;align-items:stretch}
+}
+@media(display-mode:standalone), print {
+  .install-panel:not([hidden]) {display:none}
+}
