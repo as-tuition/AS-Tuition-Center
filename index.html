@@ -40,15 +40,16 @@
 }
   </script>
   <!-- Favicon -->
-  <link rel="icon" href="public/logo.png">
+  <link rel="icon" href="public/logo-160.webp" type="image/webp" sizes="160x160">
   <!-- CSS -->
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#home"><span data-en="Skip to content" data-ta="உள்ளடக்கத்திற்குச் செல்ல">Skip to content</span></a>
   <header>
     <nav class="wrap">
-      <a class="brand" href="#home"><img src="public/logo.png" width="52" height="52" alt=""><span data-en="A.S Tuition Center" data-ta="ஏ.எஸ் ட்யூஷன் சென்டர்">A.S Tuition Center</span></a>
+      <a class="brand" href="#home"><img src="public/logo-160.webp" width="52" height="52" alt=""><span data-en="A.S Tuition Center" data-ta="ஏ.எஸ் ட்யூஷன் சென்டர்">A.S Tuition Center</span></a>
       <div class="controls">
         <button id="lang-toggle">தமிழ்</button>
         <button id="dark-mode-toggle" aria-label="Toggle dark mode" aria-pressed="false">
@@ -83,7 +84,12 @@
           <a class="btn outline" href="https://wa.me/9524863508" target="_blank" rel="noopener noreferrer"><span data-en="WhatsApp us" data-ta="WhatsApp தொடர்பு">WhatsApp us</span> <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <div class="art"><img src="images/classroom.webp" width="1152" height="922" alt="" fetchpriority="high"></div>
+      <div class="art">
+        <img src="images/classroom.webp"
+             srcset="images/classroom-480.webp 480w, images/classroom-800.webp 800w, images/classroom.webp 1152w"
+             sizes="(max-width: 800px) calc(90vw - 12px), (max-width: 1333px) calc(43vw - 12px), 562px"
+             width="1152" height="922" alt="" fetchpriority="high">
+      </div>
     </section>
     <aside class="highlights">
       <a href="#courses"><b>LKG – 12</b><span data-en="Classes offered" data-ta="வகுப்புகள்">Classes offered</span></a>
@@ -286,6 +292,5 @@
     <p>© <span id="year"></span> <span data-en="A.S Tuition Center" data-ta="ஏ.எஸ் ட்யூஷன் சென்டர்">A.S Tuition Center</span></p>
     <a href="#home"><span data-en="Back to top" data-ta="மேலே செல்ல">Back to top</span> ↑</a>
   </div></footer>
-  <script src="script.js"></script>
 </body>
 </html>
