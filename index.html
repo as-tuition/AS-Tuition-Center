@@ -52,6 +52,10 @@
   <script src="script.js" defer></script>
   <script src="offline.js" defer></script>
   <script src="analytics.js" defer></script>
+  <link rel="stylesheet" href="features.css">
+  <script src="practice.js" defer></script>
+  <script src="features.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": ["en", "ta"], "mainEntity": [{"@type": "Question", "name": "Which classes and boards do you cover?", "acceptedAnswer": {"@type": "Answer", "text": "We offer State Board and CBSE tuition from LKG to Class 12. Ask us about subjects for your class."}}, {"@type": "Question", "name": "How can I enquire about admission?", "acceptedAnswer": {"@type": "Answer", "text": "Choose a class and board below. Review the message, open WhatsApp and tap Send. You can also use the admission form."}}, {"@type": "Question", "name": "Can I practise without internet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. First open this page online and wait for the offline copy to be ready. Quizzes and English worksheets work offline while the copy is on your device."}}, {"@type": "Question", "name": "Where is the centre?", "acceptedAnswer": {"@type": "Answer", "text": "We are in Vedapatti, Madathukulam. Use the Google Maps link in Contact for directions."}}]}</script>
 </head>
 <body>
   <a class="skip" href="#home"><span data-en="Skip to content" data-ta="உள்ளடக்கத்திற்குச் செல்ல">Skip to content</span></a>
@@ -105,6 +109,22 @@
       <a href="#results"><b>100%</b><span data-en="Pass rate · 2025–26" data-ta="தேர்ச்சி · 2025–26">Pass rate · 2025–26</span></a>
       <a href="#video"><b data-en="Daily videos" data-ta="தினசரி வீடியோக்கள்">Daily videos</b><span data-en="Watch a lesson" data-ta="பாடத்தைக் காண்க">Watch a lesson</span></a>
     </aside>
+    <aside class="tools notice">
+      <strong  data-en="Notice board" data-ta="அறிவிப்புகள்">Notice board</strong>
+      <span  data-en="New for Classes 6–12 · 27 questions and 9 free worksheets" data-ta="6–12 வகுப்புகளுக்குப் புதிதாக 27 வினாக்களும் 9 இலவசப் பயிற்சித் தாள்களும்">New for Classes 6–12 · 27 questions and 9 free worksheets</span>
+      <a href="#practice"><span  data-en="Practise now" data-ta="பயிற்சி செய்க">Practise now</span> ↓</a>
+      <a href="#faq"><span  data-en="FAQs" data-ta="கேள்விகள்">FAQs</span></a>
+      <a href="#share"><span  data-en="Share" data-ta="பகிர்க">Share</span></a>
+    </aside>
+    <details class="tools">
+      <summary  data-en="Listen or enlarge text" data-ta="கேட்க அல்லது எழுத்தைப் பெரிதாக்க">Listen or enlarge text</summary>
+      <div class="actions">
+        <label><span  data-en="Read aloud" data-ta="வாசிக்க">Read aloud</span> <select id="read-part"><option value="0" data-en="About us" data-ta="எங்களைப் பற்றி">About us</option><option value="1" data-en="Courses" data-ta="பாடங்கள்">Courses</option><option value="2" data-en="FAQs" data-ta="கேள்விகள்">FAQs</option><option value="3" data-en="Current quiz" data-ta="தற்போதைய வினா">Current quiz</option></select></label>
+        <button id="speak" type="button" class="btn" data-en="Listen" data-ta="கேட்க">Listen</button> <button id="silence" type="button" class="btn" data-en="Stop" data-ta="நிறுத்து">Stop</button>
+        <button id="zoom" aria-pressed="false" data-en="Larger text" data-ta="பெரிய எழுத்து">Larger text</button>
+      </div>
+      <p id="voice-info" role="status"></p>
+    </details>
     <div id="analytics-choice" hidden role="group" aria-labelledby="analytics-info">
       <p id="analytics-info" data-en="May we use Google Analytics cookies to measure visits? You can change your choice in the footer. The site works either way." data-ta="வருகைகளைக் கணக்கிட Google Analytics குக்கீகளைப் பயன்படுத்தலாமா? பக்கத்தின் கீழே உங்கள் விருப்பத்தை மாற்றலாம். மறுத்தாலும் தளம் இயங்கும்.">May we use Google Analytics cookies to measure visits? You can change your choice in the footer. The site works either way.</p>
       <div class="actions">
@@ -137,6 +157,18 @@
       </ul>
     </section>
     </div>
+    <section class="tools block" id="practice">
+      <h2  data-en="Practice room" data-ta="பயிற்சிப் பகுதி">Practice room</h2>
+      <label><span  data-en="Classes" data-ta="வகுப்புகள்">Classes</span> <select id="level"><option>6–8</option><option>9–10</option><option>11–12</option></select></label>
+      <div id="subjects"></div>
+      <div class="worksheet">
+        <div class="row"><h3 id="topic"></h3><a id="sheet" download href="study/maths-6-8.pdf"><span  data-en="Worksheet + answers · English PDF" data-ta="பயிற்சித் தாள் + விடைகள் · ஆங்கில PDF">Worksheet + answers · English PDF</span> ↓</a></div>
+        <p  data-en="3 questions per set. Switching class or subject restarts the quiz." data-ta="ஒவ்வொரு தொகுப்பிலும் 3 கேள்விகள். வகுப்பு அல்லது பாடத்தை மாற்றினால் பயிற்சி மீண்டும் தொடங்கும்.">3 questions per set. Switching class or subject restarts the quiz.</p>
+        <div class="actions"><label><input id="timed" type="checkbox"> <span  data-en="90-second challenge" data-ta="90 வினாடி சவால்">90-second challenge</span></label>
+          <button id="start" type="button" class="btn" data-en="Start quiz" data-ta="தொடங்குக">Start quiz</button> <output id="clock" aria-live="off"></output></div>
+        <div id="quiz" tabindex="-1"></div>
+      </div>
+    </section>
     <section id="staff">
   <h2 data-en="Our Teaching Staff"
       data-ta="எங்கள் ஆசிரியர்கள்">
@@ -154,6 +186,7 @@
         <span data-en="Physics" data-ta="இயற்பியல்">Physics</span>
         <span data-en="Computer Science" data-ta="கணினி அறிவியல்">Computer Science</span>
       </div>
+      <a class="ask" href="#draft" data-teacher="Aravindh"><span  data-en="Ask about classes" data-ta="வகுப்புகள் பற்றிக் கேட்க">Ask about classes</span> →</a>
     </div>
     <!-- NEW SANGEETHA CARD -->
     <div class="staff-member">
@@ -166,6 +199,7 @@
         <span data-en="English" data-ta="ஆங்கிலம்">English</span>
         <span data-en="Spoken English" data-ta="ஆங்கிலப் பேச்சுப் பயிற்சி">Spoken English</span>
       </div>
+      <a class="ask" href="#draft" data-teacher="Sangeetha"><span  data-en="Ask about classes" data-ta="வகுப்புகள் பற்றிக் கேட்க">Ask about classes</span> →</a>
     </div>
   </div>
 </section>
@@ -278,11 +312,33 @@
         <figcaption data-en="Scan to write a review" data-ta="மதிப்புரை எழுத ஸ்கேன் செய்யவும்">Scan to write a review</figcaption>
       </figure>
     </section>
+    <section class="tools block" id="faq">
+      <h2  data-en="Common questions" data-ta="அடிக்கடி கேட்கப்படும் கேள்விகள்">Common questions</h2>
+      <details><summary  data-en="Which classes and boards do you cover?" data-ta="எந்த வகுப்புகளுக்குப் பாடம் நடத்துகிறீர்கள்?">Which classes and boards do you cover?</summary><p  data-en="We offer State Board and CBSE tuition from LKG to Class 12. Ask us about subjects for your class." data-ta="எல்.கே.ஜி முதல் 12ஆம் வகுப்பு வரை மாநிலப் பாடத்திட்டம் மற்றும் CBSE வகுப்புகள் உள்ளன. உங்கள் வகுப்புக்கான பாடங்களை எங்களிடம் கேளுங்கள்.">We offer State Board and CBSE tuition from LKG to Class 12. Ask us about subjects for your class.</p></details>
+<details><summary  data-en="How can I enquire about admission?" data-ta="சேர்க்கை பற்றி எப்படிக் கேட்பது?">How can I enquire about admission?</summary><p  data-en="Choose a class and board below. Review the message, open WhatsApp and tap Send. You can also use the admission form." data-ta="கீழே வகுப்பையும் பாடத்திட்டத்தையும் தேர்வு செய்யுங்கள். செய்தியைப் பார்த்து WhatsApp திறந்து அனுப்புங்கள். சேர்க்கைப் படிவத்தையும் பயன்படுத்தலாம்.">Choose a class and board below. Review the message, open WhatsApp and tap Send. You can also use the admission form.</p></details>
+<details><summary  data-en="Can I practise without internet?" data-ta="இணையம் இல்லாமல் பயிற்சி செய்யலாமா?">Can I practise without internet?</summary><p  data-en="Yes. First open this page online and wait for the offline copy to be ready. Quizzes and English worksheets work offline while the copy is on your device." data-ta="ஆம். முதலில் இணையத்தில் இந்தப் பக்கத்தைத் திறந்து சேமிப்பு முடியும் வரை காத்திருங்கள். சாதனத்தில் நகல் இருக்கும் வரை வினாடி வினாவையும் ஆங்கிலப் பயிற்சித் தாள்களையும் இணையமின்றிப் பயன்படுத்தலாம்.">Yes. First open this page online and wait for the offline copy to be ready. Quizzes and English worksheets work offline while the copy is on your device.</p></details>
+<details><summary  data-en="Where is the centre?" data-ta="மையம் எங்கு உள்ளது?">Where is the centre?</summary><p  data-en="We are in Vedapatti, Madathukulam. Use the Google Maps link in Contact for directions." data-ta="மடத்துக்குளம், வேதபட்டியில் உள்ளோம். வழித்தடம் அறிய தொடர்புப் பகுதியில் உள்ள Google Maps இணைப்பைப் பயன்படுத்துங்கள்.">We are in Vedapatti, Madathukulam. Use the Google Maps link in Contact for directions.</p></details>
+    </section>
     <section id="admission-form">
       <div><h2 data-en="Admission enquiry" data-ta="மாணவர் சேர்க்கை">Admission enquiry</h2>
         <p data-en="Fill in the admission form or ask us about a class on WhatsApp." data-ta="சேர்க்கைப் படிவத்தை நிரப்பலாம் அல்லது வகுப்பு விவரங்களை WhatsApp மூலம் கேட்கலாம்.">Fill in the admission form or ask us about a class on WhatsApp.</p>
       </div>
       <div class="actions"><a class="btn" href="https://forms.gle/49sRf9heo2NuBG927" target="_blank" rel="noopener noreferrer"><span data-en="Open admission form" data-ta="சேர்க்கைப் படிவம்">Open admission form</span> <span aria-hidden="true">↗</span></a> <a class="btn outline" href="https://wa.me/9524863508" target="_blank" rel="noopener noreferrer"><span data-en="WhatsApp us" data-ta="WhatsApp தொடர்பு">WhatsApp us</span> <span aria-hidden="true">↗</span></a></div>
+    </section>
+    <section class="tools block" id="draft">
+      <h2  data-en="Prepare a WhatsApp enquiry" data-ta="WhatsApp விசாரணைச் செய்தி">Prepare a WhatsApp enquiry</h2>
+      <p  data-en="The site does not save your draft. Leave out private student details. Opening WhatsApp shares the draft with WhatsApp. You choose whether to send it." data-ta="தளம் உங்கள் செய்தியைச் சேமிக்காது. மாணவரின் தனிப்பட்ட விவரங்களைத் தவிர்க்கவும். WhatsApp திறக்கும்போது வரைவு அந்தச் சேவைக்குச் செல்லும். அனுப்புவது உங்கள் விருப்பம்.">The site does not save your draft. Leave out private student details. Opening WhatsApp shares the draft with WhatsApp. You choose whether to send it.</p>
+      <div class="fields">
+        <label><span  data-en="Parent name (optional)" data-ta="பெற்றோர் பெயர் (விருப்பம்)">Parent name (optional)</span><input id="parent" maxlength="60" autocomplete="off"></label>
+        <label><span  data-en="Class" data-ta="வகுப்பு">Class</span><select id="grade"><option>LKG</option><option>UKG</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
+        <label><span  data-en="Board" data-ta="பாடத்திட்டம்">Board</span><select id="board"><option value="0" data-en="State Board" data-ta="மாநிலப் பாடத்திட்டம்">State Board</option><option value="1" data-en="CBSE" data-ta="CBSE">CBSE</option></select></label>
+        <label><span  data-en="Subjects (optional)" data-ta="பாடங்கள் (விருப்பம்)">Subjects (optional)</span><input id="wanted" maxlength="100" autocomplete="off"></label>
+        <label><span  data-en="Teacher (optional)" data-ta="ஆசிரியர் (விருப்பம்)">Teacher (optional)</span><select id="teacher"><option value="0" data-en="Any teacher" data-ta="யாராக இருந்தாலும்">Any teacher</option><option value="1" data-en="Mr. Aravindh" data-ta="திரு. அரவிந்த்">Mr. Aravindh</option><option value="2" data-en="Mrs. Sangeetha" data-ta="திருமதி. சங்கீதா">Mrs. Sangeetha</option></select></label>
+        <label><span  data-en="Question (optional)" data-ta="கேள்வி (விருப்பம்)">Question (optional)</span><textarea id="notes" maxlength="250" autocomplete="off"></textarea></label>
+      </div>
+      <h3  data-en="Message preview" data-ta="செய்தி முன்னோட்டம்">Message preview</h3>
+      <p id="preview" class="worksheet"></p>
+      <div class="actions"><button id="send" type="button" class="btn" data-en="Open WhatsApp" data-ta="WhatsApp திறக்க">Open WhatsApp</button> <button id="clear" type="button" class="btn" data-en="Clear draft" data-ta="அழிக்க">Clear draft</button></div>
     </section>
     <section id="contact">
       <div>
@@ -326,6 +382,18 @@
         </iframe>
         </template>
       </div>
+    </section>
+    <section class="tools block" id="share">
+      <h2  data-en="Share this website" data-ta="இணையதளத்தைப் பகிர்க">Share this website</h2>
+      <div class="row"><div>
+        <a id="site-url" href="https://as-tuition.github.io/AS-Tuition-Center/">https://as-tuition.github.io/AS-Tuition-Center/</a>
+        <div class="actions"><button id="share-link" type="button" class="btn" data-en="Share" data-ta="பகிர்க">Share</button> <button id="copy-link" type="button" class="btn" data-en="Copy link" data-ta="இணைப்பை நகலெடுக்க">Copy link</button>
+        <a href="images/website.png" download><span  data-en="Save website QR" data-ta="இணையதள QR சேமிக்க">Save website QR</span> ↓</a></div><p role="status" id="share-info"></p>
+      </div><img width="144" height="144" src="images/website.png" alt="A.S Tuition Center website QR"></div>
+      <details id="privacy"><summary  data-en="Privacy and disclaimer" data-ta="தனியுரிமையும் பொறுப்புத் துறப்பும்">Privacy and disclaimer</summary>
+        <p  data-en="This browser stores language, theme and analytics choices. If you allow analytics, Google Analytics uses cookies to measure visits and review clicks. Change your choice below. Offline storage includes public results, QR codes and worksheets. Clear site data to remove local copies." data-ta="மொழி, தோற்றம், பகுப்பாய்வு விருப்பங்கள் உலாவியில் சேமிக்கப்படும். அனுமதித்தால் Google Analytics குக்கிகள் மூலம் வருகைகளையும் மதிப்புரை இணைப்பின் கிளிக்குகளையும் கணக்கிடும். கீழே விருப்பத்தை மாற்றலாம். பொதுத் தேர்வு முடிவுகள், QR குறியீடுகள், பயிற்சித் தாள்கள் சாதனத்தில் சேமிக்கப்படும். நகல்களை நீக்கத் தளத் தரவை அழிக்கவும்.">This browser stores language, theme and analytics choices. If you allow analytics, Google Analytics uses cookies to measure visits and review clicks. Change your choice below. Offline storage includes public results, QR codes and worksheets. Clear site data to remove local copies.</p>
+        <p  data-en="Quiz scores stay on this page. WhatsApp and external services such as Google Forms, Maps and Drive follow their own privacy policies. Practice sets are for revision. Past results do not guarantee future marks. Confirm admission details with the centre." data-ta="பயிற்சி மதிப்பெண்கள் இந்தப் பக்கத்தில் மட்டுமே இருக்கும். WhatsApp, Google Forms, Maps, Drive போன்ற சேவைகளின் தனியுரிமைக் கொள்கைகள் அவற்றுக்குப் பொருந்தும். பயிற்சிகள் மீள்பார்வைக்கானவை. முந்தைய முடிவுகள் எதிர்கால மதிப்பெண்களுக்கு உத்தரவாதம் அளிக்காது. சேர்க்கை விவரங்களை மையத்தில் உறுதிசெய்யுங்கள்.">Quiz scores stay on this page. WhatsApp and external services such as Google Forms, Maps and Drive follow their own privacy policies. Practice sets are for revision. Past results do not guarantee future marks. Confirm admission details with the centre.</p>
+      </details>
     </section>
   </main>
   <footer><div class="wrap">
