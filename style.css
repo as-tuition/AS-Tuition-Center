@@ -175,7 +175,7 @@ footer a {color:var(--accent)}
   padding:22px;
   min-height:200px;
 }
-.video-wrapper:has(.load-embed) {aspect-ratio:16/9}
+.video-wrapper:has(.load-embed) {width:100%;min-height:min(200px,45vw);aspect-ratio:16/9}
 
 /* Keep the header, shortcuts and anchor targets clear of display cutouts. */
 body, .quick-links {

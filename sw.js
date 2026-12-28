@@ -65,6 +65,7 @@ self.addEventListener('fetch', event => {
   if (request.mode === 'navigate') {
     const url = new URL(key);
     url.search = '';
+    url.hash = '';
     if (url.href !== root && url.href !== home) return;
     key = home;
   }
