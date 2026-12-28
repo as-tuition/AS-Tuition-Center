@@ -1,0 +1,36 @@
+name: Sync public ASTC videos
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/astc-youtube.yml']
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read public YouTube feed
+        run: |
+          curl --fail --silent --show-error --max-time 30 --retry 2 'https://www.youtube.com/feeds/videos.xml?channel_id=UCGL1httMRlMVHIFhLQ0EEBg' -o "$RUNNER_TEMP/videos.xml"
+          python3 - <<'PY'
+          import json, os, pathlib, re, xml.etree.ElementTree as ET
+          root = ET.parse(pathlib.Path(os.environ['RUNNER_TEMP'])/'videos.xml')
+          videos = []
+          for entry in root.findall('{*}entry'):
+              vid = entry.findtext('{*}videoId','')
+              title = entry.findtext('{*}title','').strip()
+              if re.fullmatch('[a-zA-Z0-9_-]{11}',vid) and title and entry.findtext('{*}channelId') == 'UCGL1httMRlMVHIFhLQ0EEBg':
+                  videos.append([vid,title[:120]])
+          if not videos:
+              raise SystemExit('No valid uploads, keeping previous list')
+          pathlib.Path('astc-videos.json').write_text(json.dumps(videos[:8],ensure_ascii=False,indent=2)+'\n')
+          PY
+          git add astc-videos.json
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh public ASTC uploads'
+          git push origin HEAD:main
