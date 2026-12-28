@@ -56,6 +56,8 @@ def check(page):
     page.set_viewport_size({'width': 393, 'height': 852})
     page.locator('#dark-mode-toggle').click()
     expect(page.locator('#dark-mode-toggle')).to_have_attribute('aria-pressed', 'true')
+    assert page.url == url + "#home"
+    assert page.evaluate("async () => !!(await caches.match('./index.html'))")
     page.context.set_offline(True)
     response = page.reload(wait_until='domcontentloaded')
     assert response and response.from_service_worker and response.ok
