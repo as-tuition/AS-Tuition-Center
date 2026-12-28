@@ -183,3 +183,33 @@ document.addEventListener('DOMContentLoaded', () => {
   draft();
   reset();
 });
+
+// Only read the three explicit resource links. No account tokens or folder discovery.
+document.addEventListener('DOMContentLoaded', () => {
+  const panels = document.querySelectorAll('#resources details');
+  function update(panel) {
+    const list = panel.querySelector('.drive-list');
+    if (!panel.open || !navigator.onLine) {
+      list.replaceChildren();
+      return;
+    }
+    if (list.firstChild) return;
+    const link = panel.querySelector('a');
+    const id = link.pathname.split('/').pop();
+    const frame = document.createElement('iframe');
+    const heading = panel.querySelector('summary');
+    frame.title = heading.dataset.en + ' / ' + heading.dataset.ta;
+    frame.referrerPolicy = 'no-referrer';
+    frame.src = 'https://drive.google.com/embeddedfolderview?id=' + encodeURIComponent(id) + '#list';
+    list.append(frame);
+  }
+  function connection() {
+    document.getElementById('drive-offline').hidden = navigator.onLine;
+    panels.forEach(update);
+  }
+  panels.forEach(panel => panel.addEventListener('toggle', () => update(panel)));
+  window.addEventListener('online', connection);
+  window.addEventListener('offline', connection);
+  window.addEventListener('pageshow', connection);
+  connection();
+});
