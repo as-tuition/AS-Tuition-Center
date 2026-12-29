@@ -1,7 +1,7 @@
 // Only cache public files belonging to this GitHub Pages project.
 const root = self.registration.scope;
 const prefix = 'as-tuition-center:public:';
-const version = prefix + 'v6';
+const version = prefix + 'v7';
 const home = new URL('index.html', root).href;
 const files = new Set([
   'study/english-11-12.pdf',
