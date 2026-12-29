@@ -28,7 +28,7 @@
   "name": "A.S Tuition Center",
   "alternateName": "ஏ.எஸ் ட்யூஷன் சென்டர்",
   "url": "https://as-tuition.github.io/AS-Tuition-Center/",
-  "logo": "https://as-tuition.github.io/AS-Tuition-Center/public/logo.png",
+  "logo": "https://as-tuition.github.io/AS-Tuition-Center/public/as-gold-640.webp",
   "sameAs": ["https://www.youtube.com/@astcteach", "https://maps.app.goo.gl/MACkVv2oez3ZmUoy5"],
   "telephone": "+919524863508",
   "address": {
@@ -46,7 +46,7 @@
   <link rel="apple-touch-icon" href="icons/app-192.png">
   <meta name="apple-mobile-web-app-title" content="A.S Tuition">
   <!-- Favicon -->
-  <link rel="icon" href="public/logo-160.webp" type="image/webp" sizes="160x160">
+  <link rel="icon" href="public/as-gold-160.webp" type="image/webp" sizes="160x160">
   <!-- CSS -->
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
@@ -62,7 +62,7 @@
   <a class="skip" href="#home"><span data-en="Skip to content" data-ta="உள்ளடக்கத்திற்குச் செல்ல">Skip to content</span></a>
   <header>
     <nav class="wrap" aria-label="Main menu">
-      <a class="brand" href="#home"><img src="public/logo-160.webp" width="52" height="52" alt=""><span data-en="A.S Tuition Center" data-ta="ஏ.எஸ் ட்யூஷன் சென்டர்">A.S Tuition Center</span></a>
+      <a class="brand" href="#home"><img src="public/as-gold-160.webp" width="52" height="52" alt=""><span data-en="A.S Tuition Center" data-ta="ஏ.எஸ் ட்யூஷன் சென்டர்">A.S Tuition Center</span></a>
       <div class="controls">
         <button id="lang-toggle">தமிழ்</button>
         <button id="dark-mode-toggle" aria-label="Toggle dark mode" aria-pressed="false">
@@ -96,6 +96,7 @@
         <div class="actions">
           <a class="btn" href="https://forms.gle/49sRf9heo2NuBG927" target="_blank" rel="noopener noreferrer"><span data-en="Apply for admission" data-ta="சேர்க்கைக்கு விண்ணப்பிக்க">Apply for admission</span> <span aria-hidden="true">↗</span></a>
           <a class="btn outline" href="https://wa.me/9524863508" target="_blank" rel="noopener noreferrer"><span data-en="WhatsApp us" data-ta="WhatsApp தொடர்பு">WhatsApp us</span> <span aria-hidden="true">↗</span></a>
+          <a href="#pay-fees" class="btn fee-link"><span aria-hidden="true">₹</span><span data-en="Pay Fees" data-ta="கட்டணம் செலுத்த">Pay Fees</span></a>
         </div>
       </div>
       <div class="art">
@@ -103,6 +104,7 @@
              srcset="images/classroom-480.webp 480w, images/classroom-800.webp 800w, images/classroom.webp 1152w"
              sizes="(max-width: 800px) calc(90vw - 12px), (max-width: 1333px) calc(43vw - 12px), 562px"
              width="1152" height="922" alt="" fetchpriority="high">
+        <img class="crest" src="public/as-gold-640.webp" width="640" height="640" alt="A S Tuition Center">
       </div>
     </section>
     <aside class="highlights">
@@ -404,8 +406,13 @@
         <a class="btn outline" href="https://whatsapp.com/channel/0029Vb7ASL9HQbS2Bm6KFN3D" target="_blank" rel="noopener noreferrer"><span data-en="Join WhatsApp channel" data-ta="WhatsApp சேனலில் இணைய">Join WhatsApp channel</span> <span aria-hidden="true">↗</span></a>
       </div>
       <div data-nosnippet>
-      <details>
-        <summary><span data-en="Fee payment via UPI" data-ta="UPI மூலம் கட்டணம் செலுத்த">Fee payment via UPI</span></summary>
+      <details id="pay-fees">
+        <summary>
+          <span class="rupee" aria-hidden="true">₹</span>
+          <span><strong data-en="Pay Fees" data-ta="கட்டணம் செலுத்த">Pay Fees</strong>
+          <small data-en="UPI app or QR code" data-ta="UPI செயலி அல்லது QR குறியீடு">UPI app or QR code</small></span>
+        </summary>
+        <p class="payee" data-en="Check the recipient name before paying." data-ta="செலுத்தும் முன் பெறுநரின் பெயரைச் சரிபார்க்கவும்.">Check the recipient name before paying.</p>
         <a class="btn" href="upi://pay?pa=sangeethaaravindh95@okaxis&pn=SANGEETHA%20R&cu=INR" target="_blank" rel="noopener noreferrer"><span data-en="Open UPI app (Android)" data-ta="UPI செயலியைத் திறக்கவும் (Android)">Open UPI app (Android)</span> <span aria-hidden="true">↗</span></a>
         <span id="payment-notice" hidden data-en="Saved QR. Reconnect and check the payee before paying." data-ta="சேமித்த QR படம். பணம் செலுத்தும் முன் இணையத்தில் இணைந்து பெறுநரின் பெயரைச் சரிபார்க்கவும்.">Saved QR. Reconnect and check the payee before paying.</span>
         <div class="qr-wrapper">
@@ -416,15 +423,13 @@
       </div>
       </div>
       <div class="map-wrapper">
-        <a class="btn outline load-embed" href="https://maps.app.goo.gl/MACkVv2oez3ZmUoy5" target="_blank" rel="noopener noreferrer" data-en="Load Google Maps" data-ta="Google வரைபடத்தைக் காண">Load Google Maps</a>
-        <template>
-        <iframe referrerpolicy="strict-origin-when-cross-origin"
+        <iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d317.88887585760205!2d77.359793!3d10.5783883!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba9cf9abe532d0d%3A0x26956de9148188bc!2sA%20S%20Tuition%20Center!5e0!3m2!1sen!2sin!4v1779891752233!5m2!1sen!2sin"
           tabindex="0"
           allowfullscreen
           title="A.S Tuition Center Location">
         </iframe>
-        </template>
+        <a class="map-link" href="https://maps.app.goo.gl/MACkVv2oez3ZmUoy5" target="_blank" rel="noopener noreferrer"><span data-en="Open in Google Maps" data-ta="Google Maps-ல் திறக்க">Open in Google Maps</span> ↗</a>
       </div>
     </section>
     <section class="tools block" id="share">
@@ -436,6 +441,7 @@
       </div><img width="144" height="144" src="images/website.png" alt="A.S Tuition Center website QR"></div>
       <details id="privacy"><summary  data-en="Privacy and disclaimer" data-ta="தனியுரிமையும் பொறுப்புத் துறப்பும்">Privacy and disclaimer</summary>
         <p  data-en="This browser stores language, theme and analytics choices. If you allow analytics, Google Analytics uses cookies to measure visits and review clicks. Change your choice below. Offline storage includes public results, QR codes and worksheets. Clear site data to remove local copies." data-ta="மொழி, தோற்றம், பகுப்பாய்வு விருப்பங்கள் உலாவியில் சேமிக்கப்படும். அனுமதித்தால் Google Analytics குக்கிகள் மூலம் வருகைகளையும் மதிப்புரை இணைப்பின் கிளிக்குகளையும் கணக்கிடும். கீழே விருப்பத்தை மாற்றலாம். பொதுத் தேர்வு முடிவுகள், QR குறியீடுகள், பயிற்சித் தாள்கள் சாதனத்தில் சேமிக்கப்படும். நகல்களை நீக்கத் தளத் தரவை அழிக்கவும்.">This browser stores language, theme and analytics choices. If you allow analytics, Google Analytics uses cookies to measure visits and review clicks. Change your choice below. Offline storage includes public results, QR codes and worksheets. Clear site data to remove local copies.</p>
+        <p data-en="Google Maps loads automatically near the contact section." data-ta="தொடர்புப் பகுதிக்கு அருகில் Google Maps தானாக ஏற்றப்படும்.">Google Maps loads automatically near the contact section.</p>
         <p  data-en="Quiz scores stay on this page. WhatsApp and external services such as Google Forms, Maps and Drive follow their own privacy policies. Practice sets are for revision. Past results do not guarantee future marks. Confirm admission details with the centre." data-ta="பயிற்சி மதிப்பெண்கள் இந்தப் பக்கத்தில் மட்டுமே இருக்கும். WhatsApp, Google Forms, Maps, Drive போன்ற சேவைகளின் தனியுரிமைக் கொள்கைகள் அவற்றுக்குப் பொருந்தும். பயிற்சிகள் மீள்பார்வைக்கானவை. முந்தைய முடிவுகள் எதிர்கால மதிப்பெண்களுக்கு உத்தரவாதம் அளிக்காது. சேர்க்கை விவரங்களை மையத்தில் உறுதிசெய்யுங்கள்.">Quiz scores stay on this page. WhatsApp and external services such as Google Forms, Maps and Drive follow their own privacy policies. Practice sets are for revision. Past results do not guarantee future marks. Confirm admission details with the centre.</p>
       </details>
     </section>

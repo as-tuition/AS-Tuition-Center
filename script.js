@@ -125,7 +125,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Keep third-party frames inert until requested. Direct links work without JS.
+  const fees = document.getElementById('pay-fees');
+  function revealFees() {
+    if (fees && location.hash === '#pay-fees') fees.open = true;
+  }
+  revealFees();
+  window.addEventListener('hashchange', revealFees);
+  document.querySelector('.fee-link')?.addEventListener('click', () => {
+    if (fees) fees.open = true;
+  });
+
+  // Video embeds remain click-to-load.
   document.querySelectorAll('.load-embed').forEach(link => {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
