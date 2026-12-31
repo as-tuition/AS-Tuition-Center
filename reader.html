@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>AS Guide Books · PDF Reader</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9eee9;color:#113932;font:16px/1.5 system-ui}header,nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:10px 4vw;background:#0c342f;color:white}header b{flex:1;font-family:Georgia;font-size:21px}a{color:#a7eed7;text-decoration:none}button,label,input{font:inherit;border:0;padding:9px 12px;border-radius:12px;background:#20564e;color:white;cursor:pointer}label{background:#ffcf70;color:#152b27;font-weight:bold}input{width:72px;background:white;color:#102b24}main{max-width:1000px;margin:auto;padding:12px}#view{overflow:auto;height:calc(100dvh - 205px);min-height:250px;perspective:1100px;touch-action:pan-x pan-y pinch-zoom}canvas{display:block;margin:auto;box-shadow:0 8px 25px #0002}#msg{margin:5px auto 12px;overflow-wrap:anywhere}body.dark{background:#10201f;color:#fff}body.dark canvas{filter:invert(1) hue-rotate(180deg)}#intro{max-width:550px;margin:6vh auto;background:#103c35;color:#fff;padding:30px;border-radius:22px}h1{font:35px Georgia;color:#ffcf70}small{color:#bcdfd8}button:disabled{opacity:.46}nav[hidden],[hidden]{display:none}nav{justify-content:center}#marks{display:flex;gap:5px;overflow:auto}#marks button{flex:none}button:focus-visible,label:focus-within{outline:3px solid orange}
+</style>
+<header><a href="./#android-app">‹ Home</a><b>AS Guide Books</b><label>Open PDF · திறக்க<input id="file" type="file" accept="application/pdf,.pdf" style="position:absolute;width:1px;height:1px;opacity:0"></label></header>
+<nav hidden id="bar"><button id="prev" aria-label="Previous">‹</button><input type="number" id="num" aria-label="Page" min="1"><span id="total"></span><button id="next" aria-label="Next">›</button><button id="less">−</button><button id="fit">Fit</button><button id="more">+</button><button id="star" aria-label="Bookmark">☆</button><button id="night">☾ Night</button></nav>
+<main><div role="status" id="msg"></div><section id="intro"><small>AS PDF READER · FREE</small><h1>Read at your pace</h1><p>Open a PDF from your device. Zoom, turn pages and bookmark where you left off.</p><p>உங்கள் சாதனத்திலுள்ள PDF கோப்பைத் தேர்ந்தெடுக்கவும். கோப்பு இணையத்தில் பதிவேற்றப்படாது.</p><small>Up to 128 MB · Annual study PDFs open in the Android app with your code. Page numbers and bookmarks stay in this browser.</small></section><div id="marks"></div><div id="view" hidden></div></main>
+<script type="module">
+const $=s=>document.getElementById(s),view=$('view'),msg=$('msg')
+async function moduleURL(name,hash){
+ const r=await fetch('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/'+name+'.min.mjs',{integrity:'sha384-'+hash,credentials:'omit'})
+ if(!r.ok)throw Error()
+ return URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:'text/javascript'}))
+}
+let lib,doc,n=1,z=1,busy=false,marks=[],key,task
+function save(){try{localStorage.setItem(key,JSON.stringify({n,marks}))}catch{}}
+function controls(){
+ $('num').value=n;$('total').textContent='/ '+doc.numPages;$('num').max=doc.numPages
+ $('prev').disabled=n===1;$('next').disabled=n===doc.numPages
+ $('star').textContent=marks.includes(n)?'★':'☆'
+ $('marks').replaceChildren(...marks.map(i=>{let b=document.createElement('button');b.textContent='★ '+i;b.onclick=()=>render(i);return b}))
+}
+async function render(i,zoom=z){
+ if(!doc||busy||!Number.isInteger(i)||i<1||i>doc.numPages){$('num').value=n;return}
+ busy=true;msg.textContent='Opening…'
+ try{
+ let p=await doc.getPage(i),w=view.clientWidth*zoom,v=p.getViewport({scale:1}),scale=Math.min(3*w/v.width,Math.sqrt(7000000/(v.width*v.height)),7500/Math.max(v.width,v.height))
+ let viewport=p.getViewport({scale}),c=document.createElement('canvas')
+ c.width=Math.ceil(viewport.width);c.height=Math.ceil(viewport.height);c.style.width=w+'px'
+ await p.render({canvasContext:c.getContext('2d'),viewport}).promise
+ view.replaceChildren(c);view.scrollTo(0,0)
+ if(n!==i&&!matchMedia('(prefers-reduced-motion: reduce)').matches)c.animate([{transform:'rotateY('+(n<i?-45:45)+'deg)',opacity:.45},{transform:'rotateY(0deg)',opacity:1}],230)
+ n=i;z=zoom;controls();save();msg.textContent=Math.round(z*100)+'% · Page '+n+' / '+doc.numPages;p.cleanup()
+ }catch{msg.textContent='Page unavailable · பக்கம் திறக்கவில்லை'}finally{busy=false}
+}
+$('file').onchange=async e=>{
+ let f=e.target.files[0];e.target.value='';if(!f||busy)return
+ if(f.size>134217728){msg.textContent='Maximum 128 MB';return}
+ busy=true;msg.textContent='Opening…';$('bar').hidden=view.hidden=true;$('marks').replaceChildren();view.replaceChildren()
+ try{
+ if(task)await task.destroy();doc=null
+ if(!lib){
+ let [m,w]=await Promise.all([moduleURL('pdf','+0ti2moQlmLN7WZHE2RHIf5lV8hHxhxEalN0il3YZceG26fUPyOkR0hp9daxk1i7'),moduleURL('pdf.worker','ToeVvShCxKc6CEvhHeMt0Q8A06pSPDbAlngO9nokrDmh914gk/pYd0N7D0a4Lz2o')])
+ lib=await import(m);lib.GlobalWorkerOptions.workerSrc=w
+ }
+ task=lib.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false,enableXfa:false})
+ doc=await task.promise;key='as-reader:'+doc.fingerprints[0]
+ let saved={};try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{}
+ marks=Array.isArray(saved.marks)?saved.marks.filter(i=>Number.isInteger(i)&&i>0&&i<=doc.numPages):[]
+ $('bar').hidden=view.hidden=false;$('intro').hidden=true;busy=false
+ await render(Number.isInteger(saved.n)&&saved.n>0&&saved.n<=doc.numPages?saved.n:1,1)
+ }catch{busy=false;$('intro').hidden=false;msg.textContent='Check internet and select an unlocked PDF · இணையத்தையும் PDF கோப்பையும் சரிபார்க்கவும்'}
+}
+$('prev').onclick=()=>render(n-1);$('next').onclick=()=>render(n+1);$('num').onchange=e=>render(+e.target.value)
+$('less').onclick=()=>render(n,Math.max(.5,z-.25));$('more').onclick=()=>render(n,Math.min(4,z+.25));$('fit').onclick=()=>render(n,1)
+$('night').onclick=()=>{$('night').textContent=document.body.classList.toggle('dark')?'☀ Day':'☾ Night'}
+$('star').onclick=()=>{if(busy)return;marks=marks.includes(n)?marks.filter(k=>k!==n):[...marks,n].sort((a,b)=>a-b);controls();save()}
+let start;view.ontouchstart=e=>start=e.touches.length===1?e.touches[0]:null
+view.ontouchend=e=>{if(!start||z>1)return;let t=e.changedTouches[0],d=t.clientX-start.clientX;if(Math.abs(d)>60&&Math.abs(t.clientY-start.clientY)<45)render(n+(d<0?1:-1));start=null}
+window.onkeydown=e=>{if(e.target.tagName!=='INPUT'&&doc&&['ArrowRight','ArrowLeft'].includes(e.key))render(n+(e.key==='ArrowRight'?1:-1))}
+</script></html>
